@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>You Are An Idiot</title>
+
+<style>
+  body {
+    margin: 0;
+    background: black;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+  }
+
+  .center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  p {
+    font-size: 1.2rem;
+  }
+
+  .face {
+    font-size: 4rem;
+    margin-top: 1rem;
+    animation: bounce 1s infinite alternate;
+  }
+
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-20px); }
+  }
+
+  #start {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 20px;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="center">
+  <h1>YOU ARE AN IDIOT</h1>
+  <p>lol</p>
+  <div class="face">😀</div>
+</div>
+
+<button id="start">Click to begin</button>
+
+<script>
+document.getElementById("start").onclick = () => {
+
+  function spawnPopup() {
+    const w = 300;
+    const h = 200;
+    const left = Math.floor(Math.random() * (screen.width - w));
+    const top = Math.floor(Math.random() * (screen.height - h));
+
+    window.open(
+      window.location.href,
+      "_blank",
+      `width=${w},height=${h},left=${left},top=${top}`
+    );
+  }
+
+  // First popup is user‑initiated → browser allows the chain
+  spawnPopup();
+
+  // Then spawn more forever
+  setInterval(spawnPopup, 1000);
+
+  // Hide the button after starting
+  document.getElementById("start").style.display = "none";
+};
+</script>
+
+</body>
+</html>
